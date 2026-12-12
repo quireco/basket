@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Installs what Basket needs to start. Safe to run again.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+pnpm install --frozen-lockfile

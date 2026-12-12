@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb for Basket. Amp runs it once per orb, or again on a stale snapshot, so
+# every step is idempotent and cheap when its result is already there.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+step() {
+  local started=$SECONDS
+  echo "==> $1"
+  shift
+  "$@"
+  echo "    done in $((SECONDS - started))s"
+}
+
+# Node 22.18+ runs the API's TypeScript directly; the orb image ships Node and pnpm.
+node -e 'const [a, b] = process.versions.node.split(".").map(Number); process.exit(a > 22 || (a === 22 && b >= 18) ? 0 : 1)' \
+  || { echo "Basket needs Node 22.18 or later; found $(node --version)." >&2; exit 1; }
+
+step "pnpm install" pnpm install --frozen-lockfile

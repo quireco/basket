@@ -1,0 +1,13 @@
+version: 1
+services:
+  api:
+    description: Basket's API, a Node server that places and returns orders. Orders live in memory, so every start is empty. Starting web starts it too.
+    run: exec node server/main.ts
+    ready: { http: /api/health }
+  web:
+    description: Basket, the Vite dev server for this checkout. Forwards /api to the api service.
+    run: exec pnpm exec vite --host 127.0.0.1 --port "$PORT" --strictPort
+    env:
+      BASKET_API_URL: "${services.api.url}"
+    ready: { http: / }
+    reach: http

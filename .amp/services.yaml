@@ -1,0 +1,15 @@
+services:
+  web:
+    # pnpm dev starts the API on 127.0.0.1:8787 first, then Vite, which forwards /api to it.
+    command: pnpm dev --host 0.0.0.0 --port "$PORT"
+    health: /api/health
+    portal:
+      title: Basket
+      description: Use a 390×844 phone viewport. A reload empties the cart.
+    portals:
+      - url: /dev/auth/bootstrap?email=maya%40basket.test&redirect=%2Faccount
+        title: Basket as Maya
+        description: Signed in as Maya Chen, with a saved address and two past orders.
+      - url: /dev/auth/bootstrap?email=sam%40basket.test&redirect=%2Faccount
+        title: Basket as Sam
+        description: Signed in as Sam Rivera, a new shopper with nothing saved.

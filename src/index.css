@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Neutral ramp, by role */
+  --color-backdrop: oklch(0.955 0.003 145);
+  --color-surface: oklch(1 0 0);
+  --color-tile: oklch(0.965 0.004 145);
+  --color-line: oklch(0.91 0.003 145);
+  --color-line-strong: oklch(0.82 0.004 145);
+  --color-ink: oklch(0.22 0.01 145);
+  --color-ink-secondary: oklch(0.46 0.01 145);
+  --color-ink-disabled: oklch(0.62 0.006 145);
+
+  /* Accent: primary actions and selection only */
+  --color-accent: oklch(0.46 0.115 152);
+  --color-accent-hover: oklch(0.41 0.11 152);
+  --color-accent-subtle: oklch(0.96 0.025 152);
+
+  /* Status */
+  --color-danger: oklch(0.52 0.19 27);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    /* Keep scrolled-to controls clear of the sticky header and footer. */
+    scroll-padding-block: 72px 160px;
+  }
+  body {
+    @apply bg-backdrop text-ink antialiased;
+    font-feature-settings: normal;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"],
+  label:has(input:not(:disabled)) {
+    cursor: pointer;
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility press {
+  transition-property: scale, background-color, color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+  &:active:not(:disabled) {
+    scale: 0.96;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &:active:not(:disabled) {
+      scale: 1;
+    }
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
