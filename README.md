@@ -10,44 +10,9 @@ the seeded test accounts. There is no database.
 ## Start here
 
 Basket is set up for [Quire](https://quire.sh), which checks a change in the running app and posts
-what it saw. You need Node 22.18 or later, pnpm, Google Chrome and this repository on your own
-GitHub account, as a repository of its own and not a fork.
-
-1. **Run the app.**
-
-   ```sh
-   pnpm install
-   pnpm dev        # http://127.0.0.1:5173
-   ```
-
-2. **Connect Quire.** Sign up at [quire.sh](https://quire.sh). Under
-   [Settings → Integrations](https://quire.sh/dashboard?settings=integrations) choose
-   **Connect GitHub** and install the Quire app on this repository. GitHub needs nothing else:
-   there is no workflow file to add and no secret to set.
-
-   To also run checks from this machine, choose how Runs get their model, for example your
-   ChatGPT subscription, and sign in:
-
-   ```sh
-   npx @quireco/cli login
-   npx @quireco/cli doctor
-   ```
-
-3. **Change something.** Add a feature or fix something, by hand or with a coding agent, which
-   reads `AGENTS.md`. [Things to try](#things-to-try) has suggestions.
-
-4. **Open a pull request.** Describe what a shopper can now do or see: that description is the
-   claim Quire checks. A few minutes later Quire comments with what it saw in the running app.
-   Each push to the pull request runs it again and updates that comment.
-
-5. **Merge it.** On `main`, Quire checks what the new commits changed for a shopper, and that
-   checkout still works. Those results are under Trails in Quire.
-
-6. **File an issue** in a shopper's words. Quire tries to reproduce it and comments with the
-   result.
-
-7. **Fix it.** Open a pull request that says `Fixes #N`. Quire runs on that issue's Trail, so it
-   has to show the bug it reproduced is gone.
+what it saw. [WORKSHOP.md](WORKSHOP.md) walks through it step by step: get your own copy, connect
+Quire, change something, open a pull request, merge it, file an issue and fix it. You need Node
+22.18 or later, pnpm, Google Chrome and your own copy of this repository on GitHub; a fork works.
 
 To get a check before you push, ask from your branch. Quire starts its own copy of the app from
 `.quire/target.yaml` and stops it afterwards:
